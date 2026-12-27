@@ -14,17 +14,19 @@ class Player{
     public void setName(String name){
         this.name = name;
     }
-    public void setHealth(int health){
-        this.health = health;
-    }
     public void takeDamage(int damage){
-        if (damage > 0) {
-            this.health = health - damage;
+        this.health = health - damage;
+        if(health <= 0){
+            health = 0;
+        }
+        if(damage > 0){
+            health =- damage;
         }
     }
     public void heal(int amount){
-        if(health < 0){
-            this.health = 0;
+        this.health += amount;
+        if (health > 100){
+            health = 100;
         }
     }
 }
