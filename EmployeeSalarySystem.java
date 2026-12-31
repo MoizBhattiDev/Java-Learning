@@ -21,6 +21,7 @@ class Employee {
         return getSalary();
     }
 
+
 }
 
 class Manager extends Employee {
@@ -39,7 +40,7 @@ class Manager extends Employee {
     @Override
 
     public double calculateSalary(){
-        return getSalary() * getBonus();
+        return super.calculateSalary() + getBonus();
     }
     
 }
@@ -59,8 +60,9 @@ class Developer extends Employee {
 
     @Override
 
+
     public double calculateSalary(){
-        return getSalary() + (getOvertimeHours() * 50);
+        return super.calculateSalary() + (getOvertimeHours() * 50);
     }
 }
 
